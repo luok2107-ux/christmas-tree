@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Merry Christmas</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #0a1a2f, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+      color: #fff;
+    }
+
+    .tree {
+      position: relative;
+      width: 0;
+      height: 0;
+    }
+
+    .layer {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: var(--w) solid transparent;
+      border-right: var(--w) solid transparent;
+      border-bottom: var(--h) solid #0f8f5f;
+      filter: drop-shadow(0 0 8px rgba(0, 255, 170, 0.4));
+    }
+
+    .layer:nth-child(1) { top: 0;   --w: 120px; --h: 80px; }
+    .layer:nth-child(2) { top: 40px; --w: 160px; --h: 100px; }
+    .layer:nth-child(3) { top: 90px; --w: 200px; --h: 120px; }
+
+    .trunk {
+      position: absolute;
+      top: 210px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 60px;
+      background: #6b3e26;
+      border-radius: 6px;
+    }
+
+    .star {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 32px;
+      color: gold;
+      animation: twinkle 1.5s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { transform: translateX(-50%) scale(1); opacity: 0.8; }
+      to   { transform: translateX(-50%) scale(1.2); opacity: 1; }
+    }
+
+    .light {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: blink 2s infinite ease-in-out;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    .text {
+      position: absolute;
+      bottom: -80px;
+      width: 200px;
+      text-align: center;
+      font-size: 16px;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tree">
+    <div class="star">⭐</div>
+
+    <div class="layer"></div>
+    <div class="layer"></div>
+    <div class="layer"></div>
+
+    <div class="trunk"></div>
+
+    <div class="text">
+      Merry Christmas<br />
+      愿灯火不灭，愿心有归途
+    </div>
+  </div>
+
+  <script>
+    const tree = document.querySelector('.tree');
+
+    const colors = ['#ff4d4f', '#ffd666', '#69c0ff', '#95de64'];
+
+    for (let i = 0; i < 24; i++) {
+      const light = document.createElement('div');
+      light.className = 'light';
+
+      light.style.background = colors[Math.floor(Math.random() * colors.length)];
+      light.style.left = Math.random() * 240 - 120 + 'px';
+      light.style.top = Math.random() * 180 + 'px';
+      light.style.animationDelay = Math.random() * 2 + 's';
+
+      tree.appendChild(light);
+    }
+  </script>
+
+</body>
+</html>
